@@ -1,0 +1,33 @@
+{
+  "skill_name": "notion-mastery",
+  "evals": [
+    {
+      "id": 0,
+      "name": "meeting-notes-page",
+      "prompt": "I have a recurring engineering standup every Monday at 10am. Build me a meeting notes page for tomorrow's standup with the right structure — agenda, discussion area, action items, parking lot. Make it feel polished, not generic. Output the full Notion API payload as JSON.",
+      "expected_output": "A POST /v1/pages request body. Should include: parent (page_id placeholder), an emoji icon, a cover (gradient/Unsplash URL), a title with tomorrow's date, and a children array containing: callout intro, divider, H2 'Agenda' with bullets, H2 'Discussion' with paragraph, H2 'Action items' with to_do blocks, H2 'Parking lot' with bulleted_list_items. No H1 in body content. Should use proper rich_text structure throughout.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "project-tracker-database",
+      "prompt": "Set up a project tracker for our 8-person engineering team. We need projects with priorities and target dates, tasks that link to projects and sprints, and a sprint database that tracks 2-week sprints. Give me the database schemas as Notion API JSON, in the correct build order, with rollups for things like 'open tasks' and 'sprint velocity'.",
+      "expected_output": "Three database creation payloads: Projects, Sprints, Tasks. Tasks has relation properties pointing to Projects and Sprints (dual_property). Build order documented. Status property used for workflow (not select). Priority as select with P0-P3 or similar. Rollups specified for after Tasks DB exists (because rollups need the relation first). Should warn that views can't be created via API. Property naming is consistent and uses Title Case.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "markdown-to-blocks",
+      "prompt": "Convert this markdown into Notion block JSON so I can POST it as a page body:\n\n# Q3 Engineering Roadmap\n\nThis quarter we're focused on **three big bets**.\n\n## Performance\n\nWe want to cut p95 latency in half. Specifically:\n\n- Database query optimization\n- CDN edge caching\n- Background job batching\n\n## Onboarding\n\n> 🎯 Goal: a new user can ship their first integration in under 10 minutes.\n\nKey deliverables:\n\n1. Quickstart guide\n2. Sample app gallery\n3. Live chat support\n\n## Enterprise\n\n```python\n# Example new API surface\nclient.organizations.create(\n    name='Acme',\n    sso_config={'provider': 'okta'}\n)\n```\n\n---\n\nLet's go.",
+      "expected_output": "A JSON array of Notion blocks. The H1 should either be omitted (page title is implicit) or promoted to H2. H2s become heading_2. Bulleted lists become bulleted_list_item. Numbered lists become numbered_list_item. The blockquote starting with 🎯 emoji should become a callout (with emoji icon and gray_background). The code block should be a code block with language: python. The --- should be a divider. Bold text should have annotations.bold = true. All rich_text content elements respect the 2000-char limit.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "personal-crm-architecture",
+      "prompt": "I want to build a personal CRM in Notion to keep track of my professional network — about 200 contacts, mix of friends/colleagues/clients. I want to log interactions and remember when I last talked to people. Walk me through how to design this in Notion before generating anything. What databases do I need, what properties on each, and how do they relate?",
+      "expected_output": "A clear architectural answer covering: 3 databases recommended (People, Companies, Interactions). For each, the key properties with types and rationale. Explains the relations (People → Companies via 'Company'; Interactions → People). Mentions using a rollup to surface 'Latest Interaction' on People rows. Explains views recommended (Warm network, This week's interactions). Doesn't immediately dump JSON — engages with the user's question about design first. Reasonable conciseness.",
+      "files": []
+    }
+  ]
+}
